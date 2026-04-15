@@ -2,7 +2,12 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
+    path: 'no-tabs',
+    loadComponent: () => import('./pages/no-tabs/no-tabs.page').then( m => m.NoTabsPage)
   },
+  {
+    path: '',
+    redirectTo: '/no-tabs',
+    pathMatch: 'full'
+  }
 ];
